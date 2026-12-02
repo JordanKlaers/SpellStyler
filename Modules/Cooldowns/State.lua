@@ -675,8 +675,9 @@ function State:NormalizeSoundSettings(trackerConfig)
     local soundBySpellID = {}
     soundBySpellID.manuallyMutedSounds = {}
     local function AddManualSound(soundID)
-        if tonumber(soundID) then
-            soundID = tonumber(soundID)
+        if type(soundID) == "number" or type(soundID) == "string" then
+            soundID = tostring(soundID)
+            if not soundID:match("^%d+$") then return end
             for _, existingID in ipairs(soundBySpellID.manuallyMutedSounds) do
                 if existingID == soundID then return end
             end
@@ -753,8 +754,9 @@ local function EnsureSoundSettingsForSpell(trackerConfig, spellID)
 end
 
 function State:IsSoundManuallyMutedElsewhere(trackerKey, trackerType, soundID)
-    soundID = tonumber(soundID)
-    if not soundID then return false end
+    if type(soundID) ~= "number" and type(soundID) ~= "string" then return false end
+    soundID = tostring(soundID)
+    if not soundID:match("^%d+$") then return false end
 
     for _, otherTrackerType in ipairs({ "spells", "items" }) do
         for otherTrackerKey, trackerConfig in pairs(self:GetAllTrackerValues(otherTrackerType) or {}) do
@@ -764,7 +766,7 @@ function State:IsSoundManuallyMutedElsewhere(trackerKey, trackerType, soundID)
                     and sound.manuallyMutedSounds
                 if type(manuallyMutedSounds) == "table" then
                     for _, otherSoundID in ipairs(manuallyMutedSounds) do
-                        if tonumber(otherSoundID) == soundID then
+                        if tostring(otherSoundID) == soundID then
                             return true
                         end
                     end

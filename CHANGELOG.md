@@ -403,3 +403,8 @@ Version 3.3.1
 
 Version 3.3.2
 	- Updates a few additional settings that were not working as expected
+
+Version 3.3.3
+	- Resolves an error that occurs if you enter too large of a number for a sound file
+	- Removes a script handle on cooldown frames thats no longer allowed in 12.1.7 (no functional impact)
+	- Updates auras to properly apply status bar direction settings

@@ -495,13 +495,13 @@ SlashCmdList["SS_PREVIEWHIDE"] = function()
     if previewFrame then previewFrame:Hide() end
 end
 
--- local _, SpellStyler = ...
--- if NumyFunctionProfiler and not SpellStyler._numyProfilerWrapped then
+-- local _, addonName = ...
+-- if NumyFunctionProfiler and not addonName._numyProfilerWrapped then
 --     NumyFunctionProfiler:WrapModules(
---         "SpellStyler",
---         "SpellStyler",
---         SpellStyler,
+--         "addonName",
+--         "addonName",
+--         addonName,
 --         4
 --     )
---     SpellStyler._numyProfilerWrapped = true
+--     addonName._numyProfilerWrapped = true
 -- end

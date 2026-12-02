@@ -2753,8 +2753,6 @@ FrameTrackerManager.FrameBuilder = {
         data.frame.cooldown:SetDrawSwipe(hideSweep)
         data.frame.cooldown:SetHideCountdownNumbers(not showCountdownText)        
 
-        data.frame.cooldown:SetScript("OnHide", function(self)
-        end)
 
         data.frame.cooldown:SetScript("OnCooldownDone", function(self)
             local gn = data.trackerConfig.glowNotification

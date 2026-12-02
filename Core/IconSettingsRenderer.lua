@@ -235,17 +235,18 @@ function IconSettingsRenderer:RenderSoundSection(container, lastControl, uniqueI
         if type(values) ~= "table" then values = {} end
         local existing = {}
         for _, value in ipairs(values) do
-            existing[tonumber(value) or value] = true
+            existing[tostring(value)] = true
         end
         local sounds = SpellStyler.SpellSoundMap[tonumber(selectedSpellID) or selectedSpellID]
         if type(sounds) ~= "table" then sounds = { sounds } end
         local added = false
         for _, soundID in ipairs(sounds) do
-            if soundID and not existing[soundID]
-                and not State:IsSoundManuallyMutedElsewhere(uniqueID, trackerType, soundID)
+            local soundKey = soundID and tostring(soundID)
+            if soundKey and not existing[soundKey]
+                and not State:IsSoundManuallyMutedElsewhere(uniqueID, trackerType, soundKey)
             then
-                table.insert(values, soundID)
-                existing[soundID] = true
+                table.insert(values, soundKey)
+                existing[soundKey] = true
                 added = true
             end
         end
@@ -266,13 +267,13 @@ function IconSettingsRenderer:RenderSoundSection(container, lastControl, uniqueI
         if type(values) ~= "table" then values = {} end
         local existing = {}
         for _, value in ipairs(values) do
-            existing[tonumber(value) or value] = true
+            existing[tostring(value)] = true
         end
 
         local added = false
         local text = string.gsub(self:GetText(), ",", " ")
         for token in string.gmatch(text, "%S+") do
-            local soundID = tonumber(token)
+            local soundID = token:match("^%d+$") and token
             if soundID and not existing[soundID]
                 and not State:IsSoundManuallyMutedElsewhere(uniqueID, trackerType, soundID)
             then
@@ -343,7 +344,7 @@ function IconSettingsRenderer:RenderSoundSection(container, lastControl, uniqueI
         valueLabel:SetSize(mutedListWidth - 70, 22)
         local fileName = SpellStyler.SpellSoundFileNames
             and SpellStyler.SpellSoundFileNames[tonumber(soundID)]
-            or "unknown filename"
+            or ("unknown filename (" .. tostring(soundID) .. ")")
         local displayName = tostring(fileName):match("([^\\/]*)$") or tostring(fileName)
         displayName = displayName:gsub("%.[^%.]+$", "")
         valueLabel:SetText(displayName)

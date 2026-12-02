@@ -613,7 +613,7 @@ function BuffManager:UpdateAura(aura, trackerValue)
 				if barTexture then 
 					barFrame:SetStatusBarTexture(barTexture)
 				end
-				barFrame:SetReverseFill(config.fillOrEmpty == 'inverse')
+				barFrame:SetReverseFill(config.reverseFill == true)
 				barFrame:SetOrientation(
 					(config.barOrientation == 'vertical') and "VERTICAL" or "HORIZONTAL"
 				)

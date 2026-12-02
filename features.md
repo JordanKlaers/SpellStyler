@@ -12,6 +12,10 @@ Spells
 Templates
 	- Save the settings for a specific spell to a template to easily apply all applicable settings to other spells, items, or auras
 
+Copying Settings
+	- Copy all or selected settings from templates or existing trackers to one or more targets
+	- Only settings applicable to the target tracker type are copied
+
 Auras
 	- Same icon settings as spells
 	- Toggle to set which spec the aura should be enabled on
@@ -22,9 +26,22 @@ Auras
 Items
 	Almost identical settings to spells with a few item specific settings such as displaying the item quality emblem. Items also automatically track items that have different qualities, so if you run out of three start and have two star in your bag for a health pot, it will update the stack count and quality emblem when you run out of the three star version.
 
+Sounds
+	- Configure custom sounds for spells and items by spell variation
+	- Choose sounds from saved custom paths or search the built-in spell sound library by spell name or ID
+	- Configure the playback channel, trigger, and delay
+	- Mute the original spell sound and add additional sounds to mute
+
 Containers
 	- Group icon display with custom columns/rows orientation and icon sizes
 	- Enable collapsable containers to hide icons not available to cast
+
+Additional Features
+	- Re-enable tracked values from the disabled-values menu
+	- Preview and select preset or custom textures
+	- Configure per-spell settings for alternate spell IDs
+	- Track item qualities and display item quality emblems
+	- Test cooldown behavior with mock cooldown controls
 
 Utility
 	- Hide all icons out of combat
